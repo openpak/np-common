@@ -99,12 +99,10 @@ func elem(tag uint16, value []byte) []byte {
 // Japanese), so OpenPak uses the same English default as the native bindAccount reply.
 const languageEnglishUS = 1
 
-// birthFields derives the two ticket values built from the core's birthday. Table tag_table index
-// 0xb (tag 0x3011, 4 bytes) is the date of birth as year u16, month, day: vsh firmware_fn passes
-// it as the last-but-one stack argument of firmware_fn and writes year<<16|month<<8|day to
-// xRegistry /setting/user/N/npguest/birth (id 0x84), which regcam's country/language/date-of-birth
-// form (firmware_fn) reads; zero makes What's New / Account Information ask for it. Index 9 (the
-// status word) carries the age in the low 7 bits of byte 0 (firmware_fn stores it as status_word).
+// birthFields derives the two ticket values built from the core's birthday. Index 0xb
+// (tag 0x3011, 4 bytes) holds the date of birth as year u16, month, day (year<<16|month<<8|day);
+// zero makes Account Information ask for it. Index 9 (the status word) carries the age in
+// the low 7 bits of byte 0. Both stay zero when the core holds no valid birthday.
 // Both stay zero when the core holds no valid birthday.
 func birthFields(birthday string, now time.Time) (dob []byte, status []byte) {
 	dob, status = make([]byte, 4), make([]byte, 4)
