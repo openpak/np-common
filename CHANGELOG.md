@@ -1,5 +1,9 @@
 # Changelog: np-common
 
+## v0.3.2 — 2026-12-14
+
+- Handle termination during service restarts. Run drains the HTTP and TLS servers concurrently within a shared six-second budget.
+
 ## v0.3.0 - 2026-11-05
 
 - `ticket`: a game's ticket-request cookie (24 bytes) can ride in the NP ticket. `Identity.Cookie` (not part of the
